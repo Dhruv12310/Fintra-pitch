@@ -122,19 +122,21 @@ export default function MoneyFlow() {
 
   useEffect(() => {
     const canvas = canvasRef.current!;
+    const wrap = wrapRef.current!;
     const ctx = canvas.getContext("2d")!;
-    const dpr = devicePixelRatio || 1;
 
     const resize = () => {
-      const r = wrapRef.current!.getBoundingClientRect();
-      canvas.width = r.width * dpr;
-      canvas.height = r.height * dpr;
+      const dpr = window.devicePixelRatio || 1;
+      const r = wrap.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(r.width * dpr));
+      canvas.height = Math.max(1, Math.floor(r.height * dpr));
       canvas.style.width = `${r.width}px`;
       canvas.style.height = `${r.height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    window.addEventListener("resize", resize);
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
 
     type P = { e: number; t: number; speed: number; size: number };
     let particles: P[] = [];
@@ -306,7 +308,7 @@ export default function MoneyFlow() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      ro.disconnect();
     };
   }, []);
 

@@ -20,27 +20,39 @@ export default function ParticleNet({
   useEffect(() => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
-    let w = (canvas.width = canvas.offsetWidth * devicePixelRatio);
-    let h = (canvas.height = canvas.offsetHeight * devicePixelRatio);
-    ctx.scale(devicePixelRatio, devicePixelRatio);
 
-    const resize = () => {
-      w = canvas.width = canvas.offsetWidth * devicePixelRatio;
-      h = canvas.height = canvas.offsetHeight * devicePixelRatio;
-      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    let cssW = 0;
+    let cssH = 0;
+
+    const setSize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const r = canvas.getBoundingClientRect();
+      cssW = r.width;
+      cssH = r.height;
+      canvas.width = Math.max(1, Math.floor(cssW * dpr));
+      canvas.height = Math.max(1, Math.floor(cssH * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", resize);
 
-    const W = () => canvas.offsetWidth;
-    const H = () => canvas.offsetHeight;
+    setSize();
 
     const particles = Array.from({ length: density }, () => ({
-      x: Math.random() * W(),
-      y: Math.random() * H(),
+      x: Math.random() * (cssW || 1),
+      y: Math.random() * (cssH || 1),
       vx: (Math.random() - 0.5) * speed,
       vy: (Math.random() - 0.5) * speed,
       r: Math.random() * 1.5 + 0.5,
     }));
+
+    const ro = new ResizeObserver(() => {
+      setSize();
+      // Rebind particles into the new bounds
+      for (const p of particles) {
+        if (p.x > cssW) p.x = Math.random() * cssW;
+        if (p.y > cssH) p.y = Math.random() * cssH;
+      }
+    });
+    ro.observe(canvas);
 
     const mouse = { x: -9999, y: -9999 };
     const onMove = (e: MouseEvent) => {
@@ -57,11 +69,8 @@ export default function ParticleNet({
 
     let raf = 0;
     const draw = () => {
-      ctx.clearRect(0, 0, W(), H());
-      const ww = W();
-      const hh = H();
+      ctx.clearRect(0, 0, cssW, cssH);
       for (const p of particles) {
-        // mouse repulsion
         const dx = p.x - mouse.x;
         const dy = p.y - mouse.y;
         const md = Math.hypot(dx, dy);
@@ -73,13 +82,12 @@ export default function ParticleNet({
         p.y += p.vy;
         p.vx *= 0.98;
         p.vy *= 0.98;
-        if (p.x < 0 || p.x > ww) p.vx *= -1;
-        if (p.y < 0 || p.y > hh) p.vy *= -1;
-        p.x = Math.max(0, Math.min(ww, p.x));
-        p.y = Math.max(0, Math.min(hh, p.y));
+        if (p.x < 0 || p.x > cssW) p.vx *= -1;
+        if (p.y < 0 || p.y > cssH) p.vy *= -1;
+        p.x = Math.max(0, Math.min(cssW, p.x));
+        p.y = Math.max(0, Math.min(cssH, p.y));
       }
 
-      // links
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i];
@@ -97,7 +105,6 @@ export default function ParticleNet({
         }
       }
 
-      // dots
       for (const p of particles) {
         ctx.fillStyle = color;
         ctx.beginPath();
@@ -111,11 +118,16 @@ export default function ParticleNet({
 
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("resize", resize);
       canvas.removeEventListener("mouseleave", onLeave);
     };
   }, [density, color, linkColor, speed]);
 
-  return <canvas ref={canvasRef} className={`absolute inset-0 ${className}`} />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className={`absolute inset-0 h-full w-full block ${className}`}
+    />
+  );
 }
