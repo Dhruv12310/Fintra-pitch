@@ -32,11 +32,11 @@ export default {
           dim: "rgba(245,245,247,0.42)",
         },
         neon: {
-          cyan: "#22d3ee",
-          fuchsia: "#e879f9",
-          emerald: "#34d399",
-          amber: "#fbbf24",
-          rose: "#fb7185",
+          cyan: "#4bc4d6",
+          fuchsia: "#c98ad6",
+          emerald: "#5dbf94",
+          amber: "#e6b564",
+          rose: "#e27e8c",
         },
       },
       fontFamily: {

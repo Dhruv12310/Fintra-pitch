@@ -17,13 +17,13 @@ body,
 body {
   font-feature-settings: "ss01", "cv11";
   background:
-    radial-gradient(circle at 15% 20%, rgba(34, 211, 238, 0.10), transparent 55%),
-    radial-gradient(circle at 85% 80%, rgba(232, 121, 249, 0.10), transparent 55%),
+    radial-gradient(circle at 15% 20%, rgba(75, 196, 214, 0.06), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(201, 138, 214, 0.06), transparent 55%),
     #07070b;
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
+  background: rgba(75, 196, 214, 0.28);
   color: #fff;
 }
 
@@ -54,7 +54,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
   .neon-text {
-    background: linear-gradient(120deg, #22d3ee 0%, #e879f9 50%, #34d399 100%);
+    background: linear-gradient(120deg, #4bc4d6 0%, #c98ad6 50%, #5dbf94 100%);
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -76,13 +76,13 @@ body {
     -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
   }
   .glow-cyan {
-    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 0 60px -10px rgba(34, 211, 238, 0.55);
+    box-shadow: 0 0 0 1px rgba(75, 196, 214, 0.22), 0 0 48px -14px rgba(75, 196, 214, 0.34);
   }
   .glow-fuchsia {
-    box-shadow: 0 0 0 1px rgba(232, 121, 249, 0.35), 0 0 60px -10px rgba(232, 121, 249, 0.55);
+    box-shadow: 0 0 0 1px rgba(201, 138, 214, 0.22), 0 0 48px -14px rgba(201, 138, 214, 0.34);
   }
   .glow-emerald {
-    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 0 60px -10px rgba(52, 211, 153, 0.55);
+    box-shadow: 0 0 0 1px rgba(93, 191, 148, 0.22), 0 0 48px -14px rgba(93, 191, 148, 0.34);
   }
   .ring-line {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
